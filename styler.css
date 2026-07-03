@@ -1,0 +1,365 @@
+/* ==========================================
+   DESIGN SYSTEM & VARIÁVEIS (Tema Stranger)
+   ========================================== */
+:root {
+    /* Cores extraídas da imagem (Vermelho sombrio, preto e azul escuro) */
+    --color-bg: #060608;
+    --color-surface: #121216;
+    --color-primary: #e50914; /* Vermelho icônico */
+    --color-primary-glow: rgba(229, 9, 20, 0.6);
+    --color-text: #f5f5f7;
+    --color-text-muted: #a0a0aa;
+    --color-accent: #00d2ff; /* Azul do Mundo Invertido */
+    
+    /* Layout & Espaçamentos */
+    --radius: 8px;
+    --transition-fast: 0.3s ease;
+    --transition-slow: 0.8s ease;
+    --font-base: 1rem;
+}
+
+/* ==========================================
+   ALTO CONTRASTE (Acessibilidade)
+   ========================================== */
+body.high-contrast {
+    --color-bg: #000000;
+    --color-surface: #000000;
+    --color-primary: #ffff00; /* Amarelo de alto contraste */
+    --color-text: #ffffff;
+    --color-text-muted: #ffffff;
+    --color-accent: #00ffff;
+    border: 2px solid #fff;
+}
+
+body.high-contrast * {
+    text-shadow: none !important;
+    box-shadow: none !important;
+    border-color: #fff !important;
+}
+
+/* ==========================================
+   RESET & ESTILOS GERAIS
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: var(--font-base);
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: hidden;
+    line-height: 1.6;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Acessibilidade: Esconder visualmente mantendo legível para leitores de tela */
+.sr-only-focusable {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+.sr-only-focusable:focus {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background: var(--color-primary);
+    color: white;
+    padding: 15px;
+    z-index: 9999;
+    width: auto;
+    height: auto;
+    clip: auto;
+}
+
+/* ==========================================
+   HEADER & NAVBAR
+   ========================================== */
+.main-header {
+    background-color: rgba(6, 6, 8, 0.95);
+    border-bottom: 2px solid var(--color-primary);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px var(--color-primary-glow);
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column; /* Mobile-First */
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: var(--color-primary);
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px var(--color-primary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: color var(--transition-fast);
+}
+
+.nav-links a:hover, .nav-links a:focus {
+    color: var(--color-primary);
+    outline: none;
+}
+
+/* Botões de Acessibilidade */
+.accessibility-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.accessibility-controls button {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-text-muted);
+    padding: 5px 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: all var(--transition-fast);
+}
+
+.accessibility-controls button:hover, .accessibility-controls button:focus {
+    background-color: var(--color-primary);
+    color: #fff;
+    outline: none;
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), var(--color-bg)), url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=1200') no-repeat center/cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: var(--color-text);
+}
+
+/* ==========================================
+   SEÇÕES CONFIGURAÇÕES GERAIS
+   ========================================== */
+.section-padding {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    border-left: 5px solid var(--color-primary);
+    padding-left: 10px;
+    display: inline-block;
+}
+
+/* ==========================================
+   CARROSSEL (Configuração Mobile-First / Grid)
+   ========================================== */
+.carousel-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 10px;
+}
+
+.carousel-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Flexbox dinâmico para mover os itens */
+.carousel-track {
+    display: flex;
+    transition: transform var(--transition-fast);
+    gap: 20px;
+}
+
+/* CARD INDIVIDUAL (Mude a largura aqui se quiser mais ou menos cards visíveis) */
+.card {
+    min-width: 100%; /* Mobile: 1 card por vez */
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: transform var(--transition-fast);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary);
+}
+
+.card-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+.carousel-btn {
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    border: 1px solid var(--color-primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:focus {
+    outline: 2px solid var(--color-accent);
+}
+
+/* ==========================================
+   ACORDEÃO / EXPANDABLES
+   ========================================== */
+.accordion-item {
+    background-color: var(--color-surface);
+    margin-bottom: 15px;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--color-accent);
+    overflow: hidden;
+}
+
+.accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--color-text);
+    padding: 20px;
+    text-align: left;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-trigger:focus {
+    background-color: rgba(255,255,255,0.05);
+    outline: none;
+}
+
+.accordion-icon {
+    transition: transform var(--transition-fast);
+}
+
+.accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-fast) ease-out;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.accordion-content {
+    padding: 20px;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================
+   ANIMAÇÕES (Scroll Reveal)
+   ========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   RODAPÉ
+   ========================================== */
+.main-footer {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #000;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ==========================================
+   MEDIA QUERIES (Responsividade / Desktop)
+   ========================================== */
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .hero-section {
+        height: 80vh;
+    }
+
+    .hero-content h2 {
+        font-size: 4rem;
+    }
+
+    /* No Desktop, mostra 3 cards no Grid do Carrossel */
+    .card {
+        min-width: calc((100% / 3) - 14px);
+    }
+}

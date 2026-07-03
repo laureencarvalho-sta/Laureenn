@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Things - O Mundo Invertido</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#conteudo-principal" class="sr-only-focusable">Pular para o conteúdo principal</a>
+
+    <header class="main-header">
+        <div class="header-container">
+            <h1 class="logo">Stranger Things</h1>
+            <nav aria-label="Menu Principal">
+                <ul class="nav-links">
+                    <li><a href="#personagens">Personagens</a></li>
+                    <li><a href="#misterios">Mistérios</a></li>
+                </ul>
+            </nav>
+            <div class="accessibility-controls" role="group" aria-label="Controles de Acessibilidade">
+                <button id="btn-diminuir-fonte" aria-label="Diminuir tamanho do texto">A-</button>
+                <button id="btn-aumentar-fonte" aria-label="Aumentar tamanho do texto">A+</button>
+                <button id="btn-contraste" aria-label="Alternar alto contraste">Inverter Mundo</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo-principal">
+        
+        <section class="hero-section" aria-label="Destaque Principal">
+            <div class="hero-content reveal">
+                <h2>Bem-vindo a Hawkins</h2>
+                <p>Entre no universo misterioso de uma das maiores séries de ficção científica. Explore os mistérios e os personagens que enfrentam o Mundo Invertido.</p>
+            </div>
+        </section>
+
+        <section id="personagens" class="section-padding reveal" aria-labelledby="titulo-personagens">
+            <h2 id="titulo-personagens" class="section-title">Personagens em Destaque</h2>
+            
+            <div class="carousel-container">
+                <button class="carousel-btn prev" id="prev-btn" aria-label="Slide anterior">❮</button>
+                
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="personagens-track" role="region" aria-live="polite"></div>
+                </div>
+                
+                <button class="carousel-btn next" id="next-btn" aria-label="Próximo slide">❯</button>
+            </div>
+        </section>
+
+        <section id="misterios" class="section-padding reveal" aria-labelledby="titulo-misterios">
+            <h2 id="titulo-misterios" class="section-title">Os Grandes Mistérios</h2>
+            
+            <div class="accordion" id="misterios-accordion">
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Projeto Stranger Things. Desenvolvido com foco em UX e Acessibilidade.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
